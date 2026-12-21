@@ -36,6 +36,16 @@ a {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   border-bottom: 1px solid var(--line);
+  transition: box-shadow .25s ease, background .25s ease;
+}
+
+.topbar.is-scrolled {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(251, 250, 247, .94);
+  box-shadow: 0 8px 28px rgba(42, 45, 36, .08);
+  backdrop-filter: blur(12px);
 }
 
 .brand {
@@ -92,6 +102,10 @@ a {
 
 .nav-links a:hover::after {
   right: 0;
+}
+
+.nav-links a.is-active {
+  color: var(--orange);
 }
 
 .menu-toggle {
@@ -253,6 +267,8 @@ h1 em {
     linear-gradient(135deg, #bec9b7 0 30%, #e9e3d4 30% 66%, #aebba7 66%);
   border-radius: 3px;
   box-shadow: 0 20px 60px rgba(53, 49, 38, .12);
+  transform: translate(var(--scene-x, 0), var(--scene-y, 0));
+  transition: transform .18s ease-out;
 }
 
 .window-light {
@@ -479,6 +495,13 @@ h1 em {
   border-radius: 50%;
   background: #62a66f;
   box-shadow: 0 0 0 5px #dfeade;
+  animation: status-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  50% {
+    box-shadow: 0 0 0 8px rgba(223, 234, 222, 0);
+  }
 }
 
 .availability-card div {
@@ -567,6 +590,11 @@ h1 em {
   height: 300px;
   overflow: hidden;
   background: #d7d4c8;
+}
+
+.space-art::before {
+  transform: translate(var(--art-x, 0), var(--art-y, 0));
+  transition: transform .18s ease-out;
 }
 
 .space-art::before,
