@@ -38,8 +38,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const cards = document.querySelectorAll(".space-card");
   cards.forEach((card) => {
-    card.tabIndex = 0;
-    card.setAttribute("role", "article");
+    const typeLabel = card.querySelector(".space-art span");
+    if (typeLabel) card.dataset.spaceType = typeLabel.textContent.trim().toLowerCase();
+  });
+
+  const filters = document.querySelectorAll(".space-filter");
+  const filterStatus = document.querySelector(".space-filter-status");
+
+  filters.forEach((filter) => {
+    filter.addEventListener("click", () => {
+      const selectedType = filter.dataset.filter;
+      let visibleCount = 0;
+
+      filters.forEach((item) => {
+        const isActive = item === filter;
+        item.classList.toggle("is-active", isActive);
+        item.setAttribute("aria-pressed", String(isActive));
+      });
+
+      cards.forEach((card) => {
+        const isVisible = selectedType === "all" || card.dataset.spaceType === selectedType;
+        card.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
+
+      if (filterStatus) {
+        filterStatus.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? "space" : "spaces"}`;
+      }
+    });
   });
 
   if ("IntersectionObserver" in window) {
